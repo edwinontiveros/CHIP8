@@ -67,7 +67,6 @@
     <None Include="chip8.md">
       <Filter>docs</Filter>
     </None>
-    <None Include="cpp.hint" />
     <None Include=".gitignore" />
     <None Include=".editorconfig" />
     <None Include=".clang-format" />
@@ -79,43 +78,9 @@
     <ClCompile Include="src\app\main.cpp">
       <Filter>Chip8.App\src</Filter>
     </ClCompile>
-    <ClCompile Include="src\pch.cpp">
-      <Filter>Chip8.Core\src</Filter>
-    </ClCompile>
-    <ClCompile Include="src\core\cpu\cpu.cpp">
-      <Filter>Chip8.Core\src\cpu</Filter>
-    </ClCompile>
-    <ClCompile Include="src\core\memory\memory.cpp">
-      <Filter>Chip8.Core\src\memory</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="include\pch.h">
-      <Filter>Chip8.Core\include</Filter>
-    </ClInclude>
-    <ClInclude Include="include\core\cpu\cpu.h">
-      <Filter>Chip8.Core\include\cpu</Filter>
-    </ClInclude>
-    <ClInclude Include="include\constants\display_constants.h">
-      <Filter>Chip8.Core\include\constants</Filter>
-    </ClInclude>
-    <ClInclude Include="include\constants\cpu_constants.h">
-      <Filter>Chip8.Core\include\constants</Filter>
-    </ClInclude>
-    <ClInclude Include="include\constants\input_constants.h">
-      <Filter>Chip8.Core\include\constants</Filter>
-    </ClInclude>
-    <ClInclude Include="include\constants\memory_constants.h">
-      <Filter>Chip8.Core\include\constants</Filter>
-    </ClInclude>
-    <ClInclude Include="include\core\memory\memory.h">
-      <Filter>Chip8.Core\include\memory</Filter>
-    </ClInclude>
-    <ClInclude Include="include\types\types.h">
-      <Filter>Chip8.Core\include\cpu\types</Filter>
-    </ClInclude>
-    <ClInclude Include="include\chip8_macros.h">
-      <Filter>Chip8.Core\include</Filter>
-    </ClInclude>
+    <ClInclude Include="include\core\memory\memory.h" />
+    <ClInclude Include="include\types\chip8_types.h" />
   </ItemGroup>
 </Project>
