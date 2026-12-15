@@ -180,6 +180,7 @@ copy /Y "$(SolutionDir)External\SDL3_ttf\lib\x64\SDL3_ttf.dll" "$(TargetDir)SDL3
     <ClCompile Include="src\app\main.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="include\core\memory\fontset.h" />
     <ClInclude Include="include\core\memory\memory.h" />
     <ClInclude Include="include\types\chip8_types.h" />
   </ItemGroup>
