@@ -178,10 +178,13 @@ copy /Y "$(SolutionDir)External\SDL3_ttf\lib\x64\SDL3_ttf.dll" "$(TargetDir)SDL3
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\app\main.cpp" />
+    <ClCompile Include="src\core\memory\memory.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\core\memory\fontset.h" />
     <ClInclude Include="include\core\memory\memory.h" />
+    <ClInclude Include="include\core\memory\memory_exceptions.h" />
+    <ClInclude Include="include\types\chip8_exception.h" />
     <ClInclude Include="include\types\chip8_types.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

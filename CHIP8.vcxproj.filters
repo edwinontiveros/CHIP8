@@ -78,10 +78,13 @@
     <ClCompile Include="src\app\main.cpp">
       <Filter>Chip8.App\src</Filter>
     </ClCompile>
+    <ClCompile Include="src\core\memory\memory.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\core\memory\memory.h" />
     <ClInclude Include="include\types\chip8_types.h" />
     <ClInclude Include="include\core\memory\fontset.h" />
+    <ClInclude Include="include\core\memory\memory_exceptions.h" />
+    <ClInclude Include="include\types\chip8_exception.h" />
   </ItemGroup>
 </Project>

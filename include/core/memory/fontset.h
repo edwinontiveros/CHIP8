@@ -3,6 +3,7 @@
 #ifndef CHIP8_CORE_MEMORY_FONTSET_H
 #define CHIP8_CORE_MEMORY_FONTSET_H 1
 
+#include <algorithm>
 #include <cstdint>
 
 #include "types/chip8_types.h"
@@ -71,13 +72,13 @@ namespace chip8::core::memory::fontset
     template<typename T, std::size_t size>
     using FontsetStorage = types::Storage<T, size>;
 
-    using FontSprite = types::Storage<types::Byte, constants::FONT_HEIGHT>;
+    using FontSprite = FontsetStorage<types::Byte, constants::FONT_HEIGHT>;
 
-    struct DefaultFontset final
+    class DefaultFontset final
     {
-    private:
         DefaultFontset() = delete;
 
+        [[nodiscard]]
         static constexpr auto decompress_font(FontIndex index) noexcept {
             FontSprite fs {};
 
@@ -92,23 +93,16 @@ namespace chip8::core::memory::fontset
             return fs;
         }
 
-    public:
+        [[nodiscard]]
         static constexpr auto font_sprite(FontIndex index) noexcept {
             return decompress_font(index);
         }
 
-        static constexpr auto decompress_fontset() noexcept {
-            FontsetStorage<FontSprite, constants::BUILTIN_FONTSETS> fonts {};
+        static constexpr auto font_hex = [](CompressedFont f) noexcept {
+            return static_cast<FontHex>(f);
+        };
 
-            for (std::size_t i = 0; i < fonts.size(); ++i) {
-                fonts[i] = font_sprite(static_cast<FontIndex>(i));
-            }
-
-            return fonts;
-        }
-
-        static constexpr auto font_hex = [](CompressedFont f) { return static_cast<FontHex>(f); };
-
+    private:
         static constexpr FontsetStorage m_fontset = {
             font_hex(CompressedFont::FONT_0), font_hex(CompressedFont::FONT_1),
             font_hex(CompressedFont::FONT_2), font_hex(CompressedFont::FONT_3),
@@ -119,6 +113,33 @@ namespace chip8::core::memory::fontset
             font_hex(CompressedFont::FONT_C), font_hex(CompressedFont::FONT_D),
             font_hex(CompressedFont::FONT_E), font_hex(CompressedFont::FONT_F)
         };
+
+    public:
+        [[nodiscard]]
+        static constexpr auto decompress_fontset() noexcept {
+            FontsetStorage<FontSprite, constants::BUILTIN_FONTSETS> fonts {};
+
+            for (std::size_t i = 0; i < fonts.size(); ++i) {
+                fonts[i] = font_sprite(static_cast<FontIndex>(i));
+            }
+
+            return fonts;
+        }
+
+        [[nodiscard]]
+        static constexpr auto flat() noexcept {
+            constexpr auto fontset = decompress_fontset();
+
+            fontset::FontsetStorage<types::Byte, fontset::constants::FONTSET_SIZE> fs {};
+
+            std::size_t offset = 0;
+            for (const auto& font: fontset) {
+                std::copy(font.begin(), font.end(), fs.begin() + offset);
+                offset += font.size();
+            }
+
+            return fs;
+        }
     };
 
 }  // namespace chip8::core::memory::fontset
