@@ -73,6 +73,7 @@
     <None Include="vcpkg.json" />
     <None Include="LICENSE" />
     <None Include="README.md" />
+    <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\app\main.cpp">

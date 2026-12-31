@@ -132,10 +132,10 @@ namespace chip8::core::memory::fontset
 
             fontset::FontsetStorage<types::Byte, fontset::constants::FONTSET_SIZE> fs {};
 
-            std::size_t offset = 0;
+            std::size_t font_offset = 0;
             for (const auto& font: fontset) {
-                std::copy(font.begin(), font.end(), fs.begin() + offset);
-                offset += font.size();
+                std::ranges::copy(font, fs.begin() + font_offset);
+                font_offset += font.size();
             }
 
             return fs;

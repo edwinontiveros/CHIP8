@@ -4,34 +4,53 @@
 #define CHIP8_CORE_MEMORY_EXCEPTIONS_H 1
 
 #include <format>
+#include <stdexcept>
 #include <string>
 
 #include "types/chip8_exception.h"
 
 namespace chip8::core::memory::exceptions
 {
-    namespace exceptions = chip8::types::exceptions;
+    namespace exceptions = types::exceptions;
 
-    class MemoryError : public exceptions::Chip8Exception
+    class MemoryRuntimeError : public exceptions::Chip8RuntimeError
     {
+        using exceptions::Chip8RuntimeError::Chip8RuntimeError;
+    };
+
+    class MemoryAccessError : public std::out_of_range
+    {
+        using std::out_of_range::out_of_range;
+
     public:
-        explicit MemoryError(std::string message)
-            : exceptions::Chip8Exception(std::format("CHIP-8 memory error: {}", message)),
+        inline explicit MemoryAccessError(const std::string& message)
+            : std::out_of_range(std::format("[CHIP8 memory access error] {}", message)),
               m_message(message) {}
 
         [[nodiscard]]
-        auto& message() const noexcept {
+        const std::string& message() const noexcept {
             return m_message;
         }
 
     private:
-        std::string m_message;
+        std::string m_message {};
     };
 
-    class MemoryOutOfBounds : public std::out_of_range
+    class InvalidAddress final : public MemoryAccessError
     {
-        using std::out_of_range::out_of_range;
+        using MemoryAccessError::MemoryAccessError;
     };
+
+    class ReadError final : public MemoryAccessError
+    {
+        using MemoryAccessError::MemoryAccessError;
+    };
+
+    class WriteError final : public MemoryAccessError
+    {
+        using MemoryAccessError::MemoryAccessError;
+    };
+
 }  // namespace chip8::core::memory::exceptions
 
 #endif  // !CHIP8_CORE_MEMORY_EXCEPTIONS_H
